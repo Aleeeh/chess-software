@@ -1,0 +1,24 @@
+# Compilación
+target/
+out/
+build/
+bin/
+*.class
+*.jar
+*.war
+*.zip
+*.exe
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Base de datos y configuración local
+*.db
+*.sqlite
+.env
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
