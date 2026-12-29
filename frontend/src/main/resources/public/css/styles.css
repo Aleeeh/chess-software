@@ -1,0 +1,17 @@
+body {
+    margin: 0;
+    background: #302e2b;
+    color: #ffffff;
+    font-family: system-ui, sans-serif;
+}
+
+.welcome {
+    max-width: 32rem;
+    margin: 20vh auto 0;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.notice {
+    color: #b8b6b3;
+}
