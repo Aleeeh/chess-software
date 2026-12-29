@@ -63,5 +63,5 @@ Los puertos se pueden cambiar con variables de entorno:
 ## Flujo de trabajo
 
 - `main` contiene la versión final evaluable y `develop` reúne el trabajo en curso.
-- Cada paso se hace en una rama `feature/...` y se integra en `develop` con un pull request.
-- GitHub Actions ejecuta `mvn verify` en cada pull request.
+- Cada paso se hace en una rama `feature/...` y se integra en `develop` con `git merge --no-ff`, que deja un commit de unión por cada paso.
+- GitHub Actions ejecuta `mvn verify` cada vez que se sube una rama.

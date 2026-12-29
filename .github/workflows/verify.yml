@@ -2,8 +2,7 @@ name: Verificación
 
 on:
   push:
-    branches: [main, develop]
-  pull_request:
+    branches: [main, develop, "feature/**"]
 
 permissions:
   contents: read
