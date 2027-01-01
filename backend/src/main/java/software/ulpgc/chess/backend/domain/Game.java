@@ -1,6 +1,5 @@
 package software.ulpgc.chess.backend.domain;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,7 +7,6 @@ import java.util.Optional;
 public class Game {
     private final LegalMoveFinder legalMoveFinder;
     private final GameEndDetector gameEndDetector;
-    private final List<Move> moves = new ArrayList<>();
     private GamePosition position = GamePosition.initial();
 
     private Game(LegalMoveFinder legalMoveFinder, GameEndDetector gameEndDetector) {
@@ -25,7 +23,6 @@ public class Game {
         requireActive();
         requireTurnOf(player);
         requireLegal(move);
-        moves.add(move);
         position = position.after(move);
     }
 
@@ -38,7 +35,7 @@ public class Game {
     }
 
     public List<Move> moves() {
-        return List.copyOf(moves);
+        return position.moves();
     }
 
     private void requireActive() {
