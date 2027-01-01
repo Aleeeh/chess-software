@@ -7,9 +7,22 @@ class MoveExecutor {
         if (isEnPassant(move, board)) {
             return movedBoard.withoutPiece(new Square(move.destination().column(), move.origin().row()));
         }
+        if (isCastling(move, board)) {
+            return withCastledRook(movedBoard, move);
+        }
         return move.promotion()
                 .map(type -> withPromotedPawn(movedBoard, move.destination(), type))
                 .orElse(movedBoard);
+    }
+
+    private boolean isCastling(Move move, Board board) {
+        return board.hasPieceOfType(PieceType.KING, move.origin())
+                && CastlingSide.ofKingMove(move).isPresent();
+    }
+
+    private Board withCastledRook(Board board, Move kingMove) {
+        CastlingSide side = CastlingSide.ofKingMove(kingMove).orElseThrow();
+        return board.withMove(side.rookMove(kingMove.origin().row()));
     }
 
     private boolean isEnPassant(Move move, Board board) {

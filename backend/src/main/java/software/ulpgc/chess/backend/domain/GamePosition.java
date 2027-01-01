@@ -26,6 +26,10 @@ public record GamePosition(Board board, PieceColor turn, List<Move> moves) {
         return new GamePosition(MOVE_EXECUTOR.boardAfter(move, board), turn.rival(), newMoves);
     }
 
+    public boolean isUntouched(Square square) {
+        return moves.stream().noneMatch(move -> move.origin().equals(square) || move.destination().equals(square));
+    }
+
     public Optional<Move> lastMove() {
         return moves.isEmpty() ? Optional.empty() : Optional.of(moves.getLast());
     }
