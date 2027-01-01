@@ -8,7 +8,7 @@ Permitir que un usuario cree una sala, que otro se una a ella y que ambos juegue
 
 ## Estado
 
-Paso 3 de 15: el tablero conoce el movimiento de cada pieza. Todavía no se puede jugar.
+Paso 4 de 15: el backend respeta los turnos y reconoce el jaque, el jaque mate y el ahogado. Todavía no se puede jugar.
 
 ## Requisitos
 
@@ -25,7 +25,7 @@ Maven descarga el resto: Javalin 7 como servidor web, slf4j-simple para los mens
 
 | Módulo | Qué hace | Clases principales |
 |---|---|---|
-| `backend` | Tendrá las salas, las reglas y las partidas. De momento conoce el tablero y el movimiento de las piezas | `Main`, `BackendConfiguration`, `JavalinHealthAdapter`, `Board`, `PieceMovement` |
+| `backend` | Tendrá las salas, las reglas y las partidas. De momento conoce las reglas del juego | `Main`, `BackendConfiguration`, `JavalinHealthAdapter`, `Game`, `Board`, `PieceMovement`, `LegalMoveFinder` |
 | `frontend` | Entrega la página web al navegador | `Main`, `FrontendConfiguration` |
 
 La página está en `frontend/src/main/resources/public`.
@@ -40,7 +40,19 @@ Está en el paquete `domain` del backend, que solo usa Java. `Board` dice a qué
 | `SteppingPieceMovement` | Rey y caballo | Un único paso o salto |
 | `PawnMovement` | Peón | Avanza recto y captura en diagonal |
 
-Todavía no se comprueban los turnos ni el jaque, y faltan el enroque, la captura al paso y la promoción.
+## Turnos, jaque y final de la partida
+
+`Game` solo acepta jugadas legales de quien tiene el turno. Se apoya en tres clases, cada una con una tarea:
+
+| Clase | Qué responde |
+|---|---|
+| `CheckDetector` | ¿Alguna pieza rival llega a la casilla del rey? |
+| `LegalMoveFinder` | ¿Qué jugadas no dejan al propio rey en jaque? Las prueba en una copia del tablero |
+| `GameEndDetector` | ¿Ha terminado? Sin jugadas legales y con jaque es mate; sin jaque, ahogado |
+
+Las pruebas cuentan las secuencias de jugadas posibles desde el inicio y las comparan con los valores conocidos: 20, 400 y 8902.
+
+Todavía faltan el enroque, la captura al paso y la promoción.
 
 ## Ejecutar con Docker
 
