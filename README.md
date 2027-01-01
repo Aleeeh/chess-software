@@ -8,7 +8,7 @@ Permitir que un usuario cree una sala, que otro se una a ella y que ambos juegue
 
 ## Estado
 
-Paso 4 de 15: el backend respeta los turnos y reconoce el jaque, el jaque mate y el ahogado. Todavía no se puede jugar.
+Paso 5 de 15: el backend conoce todas las reglas de movimiento del ajedrez. Todavía no se puede jugar.
 
 ## Requisitos
 
@@ -50,9 +50,25 @@ Está en el paquete `domain` del backend, que solo usa Java. `Board` dice a qué
 | `LegalMoveFinder` | ¿Qué jugadas no dejan al propio rey en jaque? Las prueba en una copia del tablero |
 | `GameEndDetector` | ¿Ha terminado? Sin jugadas legales y con jaque es mate; sin jaque, ahogado |
 
-Las pruebas cuentan las secuencias de jugadas posibles desde el inicio y las comparan con los valores conocidos: 20, 400 y 8902.
+## Jugadas especiales
 
-Todavía faltan el enroque, la captura al paso y la promoción.
+`LegalMoveFinder` recibe una lista de `MoveFinder`, uno por cada tipo de jugada. Añadir un tipo nuevo es escribir otra clase, sin cambiar las que ya existen:
+
+| Clase | Jugadas que busca |
+|---|---|
+| `OrdinaryMoveFinder` | Las de cada pieza, con la promoción del peón a dama, torre, alfil o caballo |
+| `EnPassantFinder` | La captura al paso, solo justo después del avance de dos casillas |
+| `CastlingFinder` | El enroque corto y el largo |
+
+`MoveExecutor` aplica la jugada al tablero: mueve también la torre en el enroque, retira el peón capturado al paso y cambia el peón que promociona.
+
+## Cómo se comprueban las reglas
+
+`KnownMoveCountTest` cuenta todas las secuencias de jugadas desde cuatro posiciones y las compara con los [valores publicados](https://www.chessprogramming.org/Perft_Results). Por ejemplo, desde el inicio hay 20, 400 y 8902 secuencias de una, dos y tres jugadas.
+
+## Límites de las reglas
+
+No hay tablas por triple repetición, por la regla de las 50 jugadas, por material insuficiente ni por acuerdo.
 
 ## Ejecutar con Docker
 
