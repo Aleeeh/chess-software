@@ -1,29 +1,29 @@
 package software.ulpgc.chess.backend.domain;
 
 import java.util.List;
-import java.util.stream.Stream;
 
-/** Busca las jugadas de quien tiene el turno y descarta las que dejan a su rey en jaque. */
+/** Reúne todas las jugadas de quien tiene el turno y descarta las que dejan a su rey en jaque. */
 public class LegalMoveFinder {
+    private final List<MoveFinder> moveFinders;
     private final CheckDetector checkDetector;
 
-    public LegalMoveFinder(CheckDetector checkDetector) {
+    public LegalMoveFinder(List<MoveFinder> moveFinders, CheckDetector checkDetector) {
+        this.moveFinders = moveFinders;
         this.checkDetector = checkDetector;
     }
 
+    public static LegalMoveFinder create() {
+        return new LegalMoveFinder(List.of(new OrdinaryMoveFinder()), new CheckDetector());
+    }
+
     public List<Move> legalMovesIn(GamePosition position) {
-        return position.board().squaresOf(position.turn()).stream()
-                .flatMap(origin -> movesFrom(origin, position.board()))
+        return moveFinders.stream()
+                .flatMap(moveFinder -> moveFinder.movesIn(position).stream())
                 .filter(move -> keepsKingSafe(move, position))
                 .toList();
     }
 
-    private Stream<Move> movesFrom(Square origin, Board board) {
-        return board.reachableSquaresFrom(origin).stream()
-                .map(destination -> new Move(origin, destination));
-    }
-
     private boolean keepsKingSafe(Move move, GamePosition position) {
-        return !checkDetector.isInCheck(position.board().withMove(move), position.turn());
+        return !checkDetector.isInCheck(position.after(move).board(), position.turn());
     }
 }

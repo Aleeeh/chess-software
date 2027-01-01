@@ -13,7 +13,7 @@ import static software.ulpgc.chess.backend.domain.PieceType.PAWN;
 import static software.ulpgc.chess.backend.domain.PieceType.ROOK;
 
 class LegalMoveFinderTest {
-    private final LegalMoveFinder legalMoveFinder = new LegalMoveFinder(new CheckDetector());
+    private final LegalMoveFinder legalMoveFinder = LegalMoveFinder.create();
 
     @Test
     void findsTheKnownNumberOfMoveSequencesFromTheBeginning() {

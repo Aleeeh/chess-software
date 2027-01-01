@@ -12,9 +12,8 @@ import static software.ulpgc.chess.backend.domain.PieceType.QUEEN;
 import static software.ulpgc.chess.backend.domain.PieceType.ROOK;
 
 class GameEndDetectorTest {
-    private final CheckDetector checkDetector = new CheckDetector();
     private final GameEndDetector gameEndDetector =
-            new GameEndDetector(new LegalMoveFinder(checkDetector), checkDetector);
+            new GameEndDetector(LegalMoveFinder.create(), new CheckDetector());
     private final Board boardWithBlackKing = Board.empty().withPiece(new Piece(BLACK, KING), Square.of("h8"));
 
     @Test

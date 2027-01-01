@@ -17,9 +17,8 @@ public class Game {
     }
 
     public static Game start() {
-        CheckDetector checkDetector = new CheckDetector();
-        LegalMoveFinder legalMoveFinder = new LegalMoveFinder(checkDetector);
-        return new Game(legalMoveFinder, new GameEndDetector(legalMoveFinder, checkDetector));
+        LegalMoveFinder legalMoveFinder = LegalMoveFinder.create();
+        return new Game(legalMoveFinder, new GameEndDetector(legalMoveFinder, new CheckDetector()));
     }
 
     public void play(PieceColor player, Move move) {
