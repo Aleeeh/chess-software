@@ -15,4 +15,28 @@
     <properties>
         <exec.mainClass>software.ulpgc.chess.backend.Main</exec.mainClass>
     </properties>
+
+    <build>
+        <finalName>backend</finalName>
+        <plugins>
+            <!-- Reúne las librerías en target/libs para copiarlas a la imagen de Docker -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.11.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <includeScope>runtime</includeScope>
+                            <outputDirectory>${project.build.directory}/libs</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

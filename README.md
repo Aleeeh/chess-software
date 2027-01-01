@@ -8,9 +8,13 @@ Permitir que un usuario cree una sala, que otro se una a ella y que ambos juegue
 
 ## Estado
 
-Paso 1 de 15: las dos aplicaciones arrancan por separado. Todavía no se puede jugar.
+Paso 2 de 15: el proyecto se levanta con Docker Compose. Todavía no se puede jugar.
 
 ## Requisitos
+
+Para ejecutar el proyecto basta con Docker Desktop.
+
+Para desarrollarlo:
 
 - JDK 21
 - Maven (el que incluye IntelliJ IDEA es suficiente)
@@ -26,17 +30,31 @@ Maven descarga el resto: Javalin 7 como servidor web, slf4j-simple para los mens
 
 La página está en `frontend/src/main/resources/public`.
 
-## Compilar y pasar las pruebas
+## Ejecutar con Docker
+
+Con Docker Desktop abierto, en la carpeta del proyecto:
 
 ```bash
-mvn verify
+docker compose up --build
 ```
 
-## Ejecutar
+- La página se abre en <http://localhost:8080>.
+- El backend responde `OK` en <http://localhost:7070/health>.
 
-En IntelliJ IDEA, abre la clase `Main` de cada módulo y pulsa el botón verde de ejecutar.
+Para pararlo, pulsa `Ctrl + C` y ejecuta `docker compose down`.
 
-Desde la terminal, en la carpeta del proyecto y con una ventana para cada aplicación:
+| Contenedor | Qué ejecuta | Puerto |
+|---|---|---|
+| `backend` | El programa Java, compilado dentro de Docker | 7070 |
+| `frontend` | NGINX, que entrega los archivos de la página | 8080 |
+
+El frontend espera a que el backend responda en `/health` antes de arrancar.
+
+## Ejecutar desde IntelliJ IDEA
+
+Sirve para desarrollar y depurar. Para antes los contenedores, porque usan los mismos puertos.
+
+Abre la clase `Main` de cada módulo y pulsa el botón verde de ejecutar. También se puede hacer desde la terminal, con una ventana para cada aplicación:
 
 ```bash
 mvn compile exec:java -pl backend
@@ -46,14 +64,15 @@ mvn compile exec:java -pl backend
 mvn compile exec:java -pl frontend
 ```
 
-Después:
+## Compilar y pasar las pruebas
 
-- La página se abre en <http://localhost:8080>.
-- El backend responde `OK` en <http://localhost:7070/health>.
+```bash
+mvn verify
+```
 
 ## Configuración
 
-Los puertos se pueden cambiar con variables de entorno:
+Al ejecutar sin Docker, los puertos se pueden cambiar con variables de entorno:
 
 | Variable | Valor por defecto |
 |---|---|
@@ -63,5 +82,5 @@ Los puertos se pueden cambiar con variables de entorno:
 ## Flujo de trabajo
 
 - `main` contiene la versión final evaluable y `develop` reúne el trabajo en curso.
-- Cada paso se hace en una rama `feature/...` y se integra en `develop` con un pull request.
-- GitHub Actions ejecuta `mvn verify` en cada pull request.
+- Cada paso se hace en una rama `feature/...` y se integra en `develop` con `git merge --no-ff`, que deja un commit de unión por cada paso.
+- Cada vez que se sube una rama, GitHub Actions ejecuta `mvn verify` y levanta el proyecto con Docker Compose.
