@@ -8,7 +8,7 @@ Permitir que un usuario cree una sala, que otro se una a ella y que ambos juegue
 
 ## Estado
 
-Paso 2 de 15: el proyecto se levanta con Docker Compose. Todavía no se puede jugar.
+Paso 3 de 15: el tablero conoce el movimiento de cada pieza. Todavía no se puede jugar.
 
 ## Requisitos
 
@@ -25,10 +25,22 @@ Maven descarga el resto: Javalin 7 como servidor web, slf4j-simple para los mens
 
 | Módulo | Qué hace | Clases principales |
 |---|---|---|
-| `backend` | Tendrá las salas, las reglas y las partidas. De momento informa de que está en marcha | `Main`, `BackendConfiguration`, `JavalinHealthAdapter` |
+| `backend` | Tendrá las salas, las reglas y las partidas. De momento conoce el tablero y el movimiento de las piezas | `Main`, `BackendConfiguration`, `JavalinHealthAdapter`, `Board`, `PieceMovement` |
 | `frontend` | Entrega la página web al navegador | `Main`, `FrontendConfiguration` |
 
 La página está en `frontend/src/main/resources/public`.
+
+## Movimiento de las piezas
+
+Está en el paquete `domain` del backend, que solo usa Java. `Board` dice a qué casillas llega la pieza de una casilla, y cada forma de mover es una clase que implementa `PieceMovement`:
+
+| Clase | Piezas | Cómo se mueven |
+|---|---|---|
+| `SlidingPieceMovement` | Torre, alfil y dama | En línea, hasta que otra pieza les corta el paso |
+| `SteppingPieceMovement` | Rey y caballo | Un único paso o salto |
+| `PawnMovement` | Peón | Avanza recto y captura en diagonal |
+
+Todavía no se comprueban los turnos ni el jaque, y faltan el enroque, la captura al paso y la promoción.
 
 ## Ejecutar con Docker
 
