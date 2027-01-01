@@ -56,4 +56,16 @@ class BoardTest {
     void hasNoReachableSquaresFromAnEmptySquare() {
         assertEquals(SquareSet.of(), SquareSet.of(Board.initial().reachableSquaresFrom(Square.of("e4"))));
     }
+
+    @Test
+    void replacesTheCapturedPieceWhenMoving() {
+        Board board = Board.empty()
+                .withPiece(new Piece(WHITE, QUEEN), Square.of("d1"))
+                .withPiece(new Piece(BLACK, PAWN), Square.of("d7"));
+
+        Board boardAfterCapture = board.withMove(Move.of("d1", "d7"));
+
+        assertTrue(boardAfterCapture.isEmpty(Square.of("d1")));
+        assertEquals(Optional.of(new Piece(WHITE, QUEEN)), boardAfterCapture.pieceAt(Square.of("d7")));
+    }
 }

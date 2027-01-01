@@ -44,4 +44,10 @@ public class Board {
         newPieces.put(square, piece);
         return new Board(newPieces);
     }
+
+    public Board withMove(Move move) {
+        Map<Square, Piece> newPieces = new HashMap<>(pieces);
+        newPieces.put(move.destination(), newPieces.remove(move.origin()));
+        return new Board(newPieces);
+    }
 }
