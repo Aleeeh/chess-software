@@ -34,6 +34,10 @@ public class Board {
         return pieceAt(square).filter(piece -> piece.color() != color).isPresent();
     }
 
+    public boolean hasPieceOfType(PieceType type, Square square) {
+        return pieceAt(square).filter(piece -> piece.type() == type).isPresent();
+    }
+
     public List<Square> squaresOf(PieceColor color) {
         return squaresWith(piece -> piece.color() == color);
     }
@@ -57,6 +61,12 @@ public class Board {
     public Board withPiece(Piece piece, Square square) {
         Map<Square, Piece> newPieces = new HashMap<>(pieces);
         newPieces.put(square, piece);
+        return new Board(newPieces);
+    }
+
+    public Board withoutPiece(Square square) {
+        Map<Square, Piece> newPieces = new HashMap<>(pieces);
+        newPieces.remove(square);
         return new Board(newPieces);
     }
 

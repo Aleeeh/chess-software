@@ -13,7 +13,7 @@ public class LegalMoveFinder {
     }
 
     public static LegalMoveFinder create() {
-        return new LegalMoveFinder(List.of(new OrdinaryMoveFinder()), new CheckDetector());
+        return new LegalMoveFinder(List.of(new OrdinaryMoveFinder(), new EnPassantFinder()), new CheckDetector());
     }
 
     public List<Move> legalMovesIn(GamePosition position) {
