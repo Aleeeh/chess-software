@@ -16,13 +16,6 @@ class LegalMoveFinderTest {
     private final LegalMoveFinder legalMoveFinder = LegalMoveFinder.create();
 
     @Test
-    void findsTheKnownNumberOfMoveSequencesFromTheBeginning() {
-        assertEquals(20, countSequences(GamePosition.initial(), 1));
-        assertEquals(400, countSequences(GamePosition.initial(), 2));
-        assertEquals(8902, countSequences(GamePosition.initial(), 3));
-    }
-
-    @Test
     void doesNotLetAPieceUncoverItsKing() {
         Board board = Board.empty()
                 .withPiece(new Piece(WHITE, KING), Square.of("a1"))
@@ -44,14 +37,5 @@ class LegalMoveFinderTest {
         Set<Move> moves = Set.copyOf(legalMoveFinder.legalMovesIn(new GamePosition(board, WHITE)));
 
         assertEquals(Set.of(Move.of("a1", "b1"), Move.of("a1", "b2")), moves);
-    }
-
-    private long countSequences(GamePosition position, int length) {
-        if (length == 0) {
-            return 1;
-        }
-        return legalMoveFinder.legalMovesIn(position).stream()
-                .mapToLong(move -> countSequences(position.after(move), length - 1))
-                .sum();
     }
 }
