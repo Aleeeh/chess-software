@@ -52,6 +52,12 @@ public class Board {
         return pieceAt(square).filter(piece -> piece.color() != color).isPresent();
     }
 
+    public List<Square> reachableSquaresFrom(Square origin) {
+        return pieceAt(origin)
+                .map(piece -> piece.reachableSquares(this, origin))
+                .orElse(List.of());
+    }
+
     public Board withPiece(Piece piece, Square square) {
         Map<Square, Piece> newPieces = new HashMap<>(pieces);
         newPieces.put(square, piece);

@@ -42,4 +42,18 @@ class BoardTest {
         assertFalse(board.hasRivalOf(WHITE, Square.of("e2")));
         assertFalse(board.hasRivalOf(WHITE, Square.of("e4")));
     }
+
+    @Test
+    void movesEachPieceAccordingToItsType() {
+        Board board = Board.initial();
+
+        assertEquals(SquareSet.of("e3", "e4"), SquareSet.of(board.reachableSquaresFrom(Square.of("e2"))));
+        assertEquals(SquareSet.of("f6", "h6"), SquareSet.of(board.reachableSquaresFrom(Square.of("g8"))));
+        assertEquals(SquareSet.of(), SquareSet.of(board.reachableSquaresFrom(Square.of("a1"))));
+    }
+
+    @Test
+    void hasNoReachableSquaresFromAnEmptySquare() {
+        assertEquals(SquareSet.of(), SquareSet.of(Board.initial().reachableSquaresFrom(Square.of("e4"))));
+    }
 }
