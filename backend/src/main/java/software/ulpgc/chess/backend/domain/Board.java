@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 /** Tablero inmutable: cada cambio devuelve un tablero nuevo y deja este como estaba. */
 public class Board {
@@ -31,6 +32,20 @@ public class Board {
 
     public boolean hasRivalOf(PieceColor color, Square square) {
         return pieceAt(square).filter(piece -> piece.color() != color).isPresent();
+    }
+
+    public List<Square> squaresOf(PieceColor color) {
+        return squaresWith(piece -> piece.color() == color);
+    }
+
+    public List<Square> squaresOf(Piece wantedPiece) {
+        return squaresWith(wantedPiece::equals);
+    }
+
+    private List<Square> squaresWith(Predicate<Piece> condition) {
+        return pieces.keySet().stream()
+                .filter(square -> condition.test(pieces.get(square)))
+                .toList();
     }
 
     public List<Square> reachableSquaresFrom(Square origin) {
